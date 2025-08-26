@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Badmosh!</title>
+  <style>
+    body {
+      background: linear-gradient(180deg, #ffb6c1, #ffd1e6);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin-top: 40px;
+      padding: 30px;
+      background: #fff0f6;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 100, 180, 0.3);
+      display: inline-block;
+    }
+    h1 {
+      color: #eb144c;
+      text-shadow: 2px 2px 0 #fff176;
+      font-size: 2.6rem;
+      margin: 6px 0 16px;
+    }
+    .meme {
+      width: 240px;
+      border-radius: 16px;
+      margin: 18px auto;
+      display: block;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #7c4700;
+      margin: 12px 0;
+    }
+
+    .btn {
+      background: #ff69b4;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .btn:hover {
+      background: #eb144c;
+      transform: scale(1.08) rotate(-1.5deg);
+    }
+
+    .photo-stage {
+      margin-top: 22px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .photo-thumb {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    @keyframes jumpUp {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      20%  { opacity: 1; }
+      35%  { transform: translateY(-120px) scale(1.05); }
+      60%  { transform: translateY(-40px) scale(0.98); }
+      80%  { transform: translateY(-12px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .jump {
+      animation: jumpUp 1.3s ease forwards;
+    }
+
+    /* confetti */
+    .confetti-container {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      overflow: visible;
+      z-index: 999;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px; height: 16px;
+      opacity: 0.9;
+      border-radius: 2px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: #6b6b6b;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <div class="container">
+    <h1>🎉 Happy Birthday Oyeee, Barsaaaaa badmosshhhhh ! 🎂</h1>
+    <img src="https://i.postimg.cc/L8B61T9K/DORE-VARSHA.jpg" class="meme">
+
+    <p>Ohhh happy birthday badmosh tusi jiyooo hazaro saaale oye birthday birthday di shawa shahwa!🕺🍾🎉</p>
+ 
+    <button class="btn" onclick="showPhotos()">chu lo mujhe 🫣</button>
+
+    <div class="photo-stage" id="photoStage">
+      <!-- Apne images yaha hardcode kar dena -->
+      <img src="https://i.postimg.cc/MZDCVFRY/HAWWW-VARSHA.jpg" class="photo-thumb">
+      <img src="https://i.postimg.cc/8kKy1QMx/HAAAAAWWWW-VARSHA.jpg" class="photo-thumb">
+      <img src="https://i.postimg.cc/59X43z5G/1.jpg" class="photo-thumb">
+      <img src="https://i.postimg.cc/XJhyz8B1/SPIDEY-VARSHA.jpg" class="photo-thumb">
+    </div>
+
+   <audio id="bgAudio" loop autoplay>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="footer">
+     Tussi cute toh lagte ho 👉👈.<br>
+      <i>WAPS HAPPY BIRTHDAY OYEEEEE.</i>
+    </div>
+  </div>
+
+  <script>
+    function showPhotos() {
+      const photos = document.querySelectorAll('.photo-thumb');
+      photos.forEach((img, i) => {
+        setTimeout(() => {
+          img.classList.add('jump');
+          spawnConfetti();
+        }, i * 300);
+      });
+    }
+
+    function spawnConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#ff476f','#ffd166','#6effc2','#9b6cff','#ffd1e6','#ff9ac1'];
+      for (let i=0; i<20; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.left = (Math.random() * window.innerWidth) + 'px';
+        el.style.top = -20 + 'px';
+        container.appendChild(el);
+
+        const dx = (Math.random()-0.5) * 300;
+        const dy = (Math.random() * 400 + 200);
+        const rot = (Math.random()-0.5) * 720;
+        const duration = 2000 + Math.random()*1000;
+
+        const start = performance.now();
+        function animate(now) {
+          const t = Math.min(1, (now-start)/duration);
+          el.style.transform = `translate(${dx*t}px, ${dy*t}px) rotate(${rot*t}deg)`;
+          el.style.top = (parseFloat(el.style.top)+t*dy) + 'px';
+          el.style.opacity = (1-t);
+          if (t<1) requestAnimationFrame(animate);
+          else el.remove();
+        }
+        requestAnimationFrame(animate);
+      }
+    }
+  </script>
+</body>
+</html>
